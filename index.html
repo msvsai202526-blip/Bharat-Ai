@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat Ai · 100+ island, house & car photos</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: #eef3f6;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .app-container {
+      max-width: 1400px;
+      width: 100%;
+    }
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1b4b5e, #144a5a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo i {
+      background: #1d6c82;
+      padding: 12px 18px;
+      border-radius: 40px;
+      color: white;
+      -webkit-text-fill-color: white;
+      box-shadow: 0 8px 12px #0a3a48;
+    }
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 60px;
+      padding: 0.2rem 0.2rem 0.2rem 2rem;
+      box-shadow: 0 10px 22px -12px #216d82;
+      border: 1px solid #bee0ec;
+      width: 380px;
+    }
+    .search-wrapper input {
+      border: none;
+      padding: 0.9rem 0.5rem;
+      font-size: 1rem;
+      background: transparent;
+      width: 100%;
+      outline: none;
+    }
+    .search-wrapper button {
+      background: #1b6d82;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.15s;
+      border: 1px solid #52aec9;
+      white-space: nowrap;
+    }
+    .search-wrapper button:hover {
+      background: #0e5568;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+    .cat-btn {
+      background: #daecf2;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1b4b5a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: 0.1s;
+      box-shadow: 0 4px 8px #b2cfdd;
+    }
+    .cat-btn.active {
+      background: #1d6d82;
+      color: white;
+      box-shadow: 0 6px 12px #0c4d60;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      color: #2f6475;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .photo-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 18px 26px -12px #18586b;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: 1px solid #f0faff;
+    }
+    .photo-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 30px -12px #0a4b60;
+    }
+    .photo-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #b9d9ea;
+      border-bottom: 2px solid #e2f0f7;
+    }
+    .card-content {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .author-icon {
+      background: #1d6d82;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+    .author-name {
+      font-weight: 600;
+      color: #184e5e;
+    }
+    .category-badge {
+      background: #dcf2fa;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1d6c7c;
+      border: 1px solid #afe0f0;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .like-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #c6deec;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .like-btn.liked {
+      color: #ff5e7c;
+    }
+    .like-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 35, 45, 0.85);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #f6fcff;
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+      box-shadow: 0 40px 60px #021c26;
+    }
+    .modal-image {
+      flex: 2 1 500px;
+      background: #174857;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      max-height: 550px;
+      object-fit: cover;
+    }
+    .modal-details {
+      flex: 1 1 260px;
+      padding: 2rem 1.8rem;
+      background: #eff8ff;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .modal-details h2 {
+      font-size: 2rem;
+      color: #0e3745;
+      border-bottom: 3px solid #b3d9ec;
+      padding-bottom: 0.5rem;
+    }
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.2rem;
+      background: #ffffffc9;
+      padding: 0.8rem 1.4rem;
+      border-radius: 60px;
+      border: 1px solid #bcd9ec;
+    }
+    .close-modal {
+      margin-top: auto;
+      background: #1d687c;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 1rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .close-modal:hover {
+      background: #0f495b;
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      background: #d7ecf5;
+      border-radius: 60px;
+      color: #256277;
+      font-size: 1.4rem;
+    }
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      color: #658f9e;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="app-header">
+    <div class="logo">
+      <i class="fas fa-camera-retro"></i>
+      <span>Bharat Ai</span>
+    </div>
+    <div class="search-wrapper">
+      <input type="text" id="searchInput" placeholder="Search author or 'house/car/island'...">
+      <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </div>
+
+  <div class="category-tabs">
+    <button class="cat-btn active" data-cat="all"><i class="fa-solid fa-layer-group"></i> All</button>
+    <button class="cat-btn" data-cat="house"><i class="fa-solid fa-house"></i> Houses</button>
+    <button class="cat-btn" data-cat="car"><i class="fa-solid fa-car"></i> Cars</button>
+    <button class="cat-btn" data-cat="island"><i class="fa-solid fa-umbrella-beach"></i> Islands</button>
+  </div>
+
+  <div class="stats-bar">
+    <span id="showingCount">Showing 220 photos</span>
+    <span><i class="fa-regular fa-heart"></i> click heart to like</span>
+  </div>
+
+  <div id="galleryContainer" class="gallery"></div>
+
+  <!-- modal -->
+  <div id="photoModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="large view">
+      </div>
+      <div class="modal-details">
+        <h2 id="modalTitle">photo</h2>
+        <div class="detail-item"><i class="fa-solid fa-user"></i> <span id="modalAuthor"></span></div>
+        <div class="detail-item"><i class="fa-solid fa-tag"></i> <span id="modalCategory"></span></div>
+        <div class="detail-item"><i class="fa-solid fa-heart" style="color:#ff5e7c;"></i> <span id="modalLikes">0 likes</span></div>
+        <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">⚡ 220+ images: 60 houses, 60 cars, 100+ islands · filters work · double‑click any card ⚡</div>
+</div>
+
+<script>
+  (function() {
+    // ---------- GENERATE 220+ PHOTOS (house, car, island) ----------
+    const photoData = [];
+
+    // first names and last names for variety
+    const firstNames = ['Alex', 'Jamie', 'Taylor', 'Morgan', 'Casey', 'Jordan', 'Riley', 'Sage', 'Quinn', 'Avery',
+      'Blake', 'Dakota', 'Emerson', 'Finley', 'Harper', 'Kennedy', 'Logan', 'Parker', 'Reese', 'Sawyer',
+      'Skyler', 'Tatum', 'Ari', 'Blair', 'Cameron', 'Dylan', 'Ellis', 'Frankie', 'Gray', 'Haven',
+      'Indigo', 'Jules', 'Kai', 'Lennon', 'Marlow', 'Nico', 'Onyx', 'Phoenix', 'Remy', 'Sterling',
+      'Teagan', 'Unity', 'Vesper', 'Winter', 'Xen', 'Yael', 'Zion', 'Arden', 'Briar', 'Cypress',
+      'Ash', 'Bay', 'Cole', 'Dale', 'Echo', 'Fern', 'Glen', 'Holly', 'Ivy', 'Jade'];
+
+    const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez',
+      'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore',
+      'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez',
+      'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Torres', 'Nguyen',
+      'Hill', 'Flores', 'Green', 'Adams', 'Nelson', 'Baker', 'Hall', 'Rivera', 'Campbell', 'Mitchell',
+      'Carter', 'Roberts', 'Phillips', 'Evans', 'Turner', 'Cruz', 'Parker', 'Edwards', 'Collins', 'Stewart'];
+
+    // generate house images (60)
+    for (let i = 1; i <= 60; i++) {
+      const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+      const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+      const author = firstName + ' ' + lastName;
+      photoData.push({
+        id: `house-${i}-${Date.now() + i}`,
+        author: author,
+        category: 'house'
+      });
+    }
+
+    // generate car images (60)
+    for (let i = 1; i <= 60; i++) {
+      const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+      const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+      const author = firstName + ' ' + lastName;
+      photoData.push({
+        id: `car-${i}-${Date.now() + i + 1000}`,
+        author: author,
+        category: 'car'
+      });
+    }
+
+    // generate island images (100+ → 110 for good measure)
+    for (let i = 1; i <= 110; i++) {
+      const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+      const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+      const author = firstName + ' ' + lastName;
+      photoData.push({
+        id: `island-${i}-${Date.now() + i + 2000}`,
+        author: author,
+        category: 'island'
+      });
+    }
+
+    // shuffle to mix categories
+    for (let i = photoData.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photoData[i], photoData[j]] = [photoData[j], photoData[i]];
+    }
+
+    // liked status store
+    let likedStatus = {};
+
+    // filter state
+    let currentSearch = '';
+    let currentCategory = 'all';
+
+    // DOM elements
+    const galleryDiv = document.getElementById('galleryContainer');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const showingSpan = document.getElementById('showingCount');
+
+    // ---------- render function (core) ----------
+    function renderGallery() {
+      const searchTerm = currentSearch.trim().toLowerCase();
+
+      const filtered = photoData.filter(item => {
+        // category filter
+        if (currentCategory !== 'all' && item.category !== currentCategory) return false;
+        // search filter (author or category)
+        if (searchTerm !== '') {
+          return item.author.toLowerCase().includes(searchTerm) || item.category.toLowerCase().includes(searchTerm);
+        }
+        return true;
+      });
+
+      // update showing count
+      showingSpan.innerText = `Showing ${filtered.length} of ${photoData.length} photos`;
+
+      if (filtered.length === 0) {
+        galleryDiv.innerHTML = `<div class="no-results"><i class="fa-regular fa-face-frown"></i> No matches for "${searchTerm}" in ${currentCategory}</div>`;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(photo => {
+        const imgUrl = `https://loremflickr.com/400/300/${photo.category}?random=${encodeURIComponent(photo.id)}`;
+        const authorInitial = photo.author.charAt(0).toUpperCase();
+        const isLiked = likedStatus[photo.id] || false;
+        const likeIcon = isLiked ? 'fas' : 'far';
+        const likeClass = isLiked ? 'liked' : '';
+
+        // choose icon based on category
+        let categoryIcon = 'fa-tag';
+        if (photo.category === 'house') categoryIcon = 'fa-home';
+        else if (photo.category === 'car') categoryIcon = 'fa-car';
+        else if (photo.category === 'island') categoryIcon = 'fa-umbrella-beach';
+
+        html += `
+          <div class="photo-card" data-id="${photo.id}" data-author="${photo.author}" data-category="${photo.category}" data-img="${imgUrl}">
+            <img class="photo-img" src="${imgUrl}" alt="${photo.author}" loading="lazy" onerror="this.src='https://loremflickr.com/400/300/${photo.category}?random=${photo.id}'">
+            <div class="card-content">
+              <div class="author-info">
+                <span class="author-icon">${authorInitial}</span>
+                <span class="author-name">${photo.author}</span>
+              </div>
+              <span class="category-badge"><i class="fa-solid ${categoryIcon}"></i> ${photo.category}</span>
+              <button class="like-btn ${likeClass}" data-id="${photo.id}"><i class="${likeIcon} fa-heart"></i></button>
+            </div>
+          </div>
+        `;
+      });
+
+      galleryDiv.innerHTML = html;
+
+      // attach like button events
+      document.querySelectorAll('.like-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pid = btn.dataset.id;
+          likedStatus[pid] = !likedStatus[pid];
+          // update button appearance
+          if (likedStatus[pid]) {
+            btn.classList.add('liked');
+            btn.innerHTML = '<i class="fas fa-heart"></i>';
+          } else {
+            btn.classList.remove('liked');
+            btn.innerHTML = '<i class="far fa-heart"></i>';
+          }
+        });
+      });
+
+      // attach card click for modal
+      document.querySelectorAll('.photo-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.like-btn')) return;
+          const id = card.dataset.id;
+          const author = card.dataset.author;
+          const category = card.dataset.category;
+          const largeImg = `https://loremflickr.com/900/600/${category}?random=${id}`;
+          openModal(id, author, category, largeImg);
+        });
+      });
+    }
+
+    // ---------- modal ----------
+    const modal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('modalImage');
+    const modalAuthor = document.getElementById('modalAuthor');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalLikes = document.getElementById('modalLikes');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    function openModal(id, author, category, imgUrl) {
+      modalImg.src = imgUrl;
+      modalAuthor.innerText = author;
+      modalCategory.innerText = category;
+      const likes = likedStatus[id] ? '1 like ❤️' : '0 likes';
+      modalLikes.innerText = likes;
+      // set title based on category
+      if (category === 'house') modalTitle.innerText = '🏡 Home';
+      else if (category === 'car') modalTitle.innerText = '🚗 Ride';
+      else if (category === 'island') modalTitle.innerText = '🏝️ Island';
+      else modalTitle.innerText = 'Photo';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+
+    // ---------- filter handlers ----------
+    function setSearch(value) {
+      currentSearch = value;
+      renderGallery();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      catButtons.forEach(btn => {
+        const btnCat = btn.dataset.cat;
+        if (btnCat === cat) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      renderGallery();
+    }
+
+    // search button & enter
+    searchBtn.addEventListener('click', () => {
+      setSearch(searchInput.value);
+    });
+    searchInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') setSearch(searchInput.value);
+    });
+
+    // real-time search (debounced)
+    let debounceTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        setSearch(searchInput.value);
+      }, 250);
+    });
+
+    // category clicks
+    catButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setCategory(btn.dataset.cat);
+      });
+    });
+
+    // initial render (all)
+    setCategory('all');
+  })();
+</script>
+</body>
+</html>
